@@ -6,7 +6,7 @@
 
 # Getting started
 
-Atlas works on Windows 10 (version 1809 or later) and Windows 11, 64-bit. Nothing else needs to be installed.
+Atlas works on Windows 11 (recommended: 24H2 or later) and Windows 10 (1809 or later), 64-bit. Nothing else needs to be installed.
 
 ## Choose how to use it
 
@@ -31,7 +31,7 @@ When it ends, Atlas is next to the clock, ready to use.
 Compare the result of this command with the line of the file in `SHA256SUMS.txt`, on the page of the version:
 
 ```powershell
-Get-FileHash .\Atlas-ScreenShot-2.0.1-x64.msi
+Get-FileHash .\Atlas-ScreenShot-2.0.2-x64.msi
 ```
 
 ## Portable copy
@@ -87,7 +87,7 @@ Closing the window does not end Atlas: the shortcuts keep working. To end it, us
 | Preferences | `%APPDATA%\AtlasScreenShot\settings.json` |
 | Error log | `%LOCALAPPDATA%\AtlasScreenShot\Logs\atlas.log` |
 
-**Recent captures live in memory only** and are gone when Atlas ends, unless you save them.
+**Recent captures live in memory only** and are gone when Atlas ends, unless you save them. Only when you drag one of them to another program does Atlas make a PNG, in `%TEMP%\AtlasScreenShot`, and it deletes it the first time it opens after a day.
 
 ## Uninstall
 

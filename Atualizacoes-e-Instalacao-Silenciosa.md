@@ -13,9 +13,9 @@ O Atlas se atualiza sozinho, sem janelas nem perguntas. Você não precisa fazer
 1. Uma vez por dia, o Atlas pergunta ao GitHub se há versão nova. Nada sobre você é enviado.
 2. Se houver, ele espera até que não exista captura, editor nem imagem fixada abertos.
 3. O pacote é baixado por HTTPS e conferido. Se não for idêntico ao publicado, é descartado.
-4. O Atlas fecha, é atualizado e volta para a bandeja em poucos segundos. As capturas recentes são mantidas.
+4. O Atlas fecha, é atualizado e volta para a bandeja em poucos segundos. As capturas recentes são mantidas. Só ao sair da 2.0.0, e só essa vez, isso pode levar cerca de dois minutos em computadores com muitos programas abertos.
 
-Se a instalação falhar, a versão anterior continua funcionando, e a página **Atualizações** explica o motivo.
+Se a instalação falhar, a versão anterior continua funcionando, e o Atlas tenta de novo mais tarde. Para saber o motivo, clique em **Atualizar agora** na página **Atualizações**.
 
 ![Página de atualizações](https://raw.githubusercontent.com/sesantanajr/Atlas-ScreenShot/main/docs/screenshots/pt-BR/updates.png)
 
@@ -50,16 +50,24 @@ A versão antiga encontra e instala a nova. Preferências, atalhos e políticas 
 Em um terminal de administrador, ou como sistema:
 
 ```powershell
-msiexec /i Atlas-ScreenShot-2.0.1-x64.msi /qn /norestart
+msiexec /i Atlas-ScreenShot-2.0.2-x64.msi /qn /norestart
 ```
 
-O Atlas abre na bandeja, para quem estiver conectado, assim que a instalação termina. Código `0` é sucesso. Se algo falhar, repita com `/l*v instalacao.log` para gerar um registro.
+O Atlas abre na bandeja, para quem estiver conectado, assim que a instalação termina. Se algo falhar, repita com `/l*v instalacao.log` para gerar um registro.
 
-Para já deixar configurado, acrescente opções:
+No PowerShell, esse comando volta antes do fim. Para esperar, ver o código de saída e já deixar o Atlas configurado:
 
 ```powershell
-msiexec /i Atlas-ScreenShot-2.0.1-x64.msi /qn /norestart THEME=Dark DEFAULTLANG=pt-BR COMPANYNAME="Contoso"
+(Start-Process msiexec.exe -Wait -PassThru -ArgumentList '/i Atlas-ScreenShot-2.0.2-x64.msi /qn /norestart THEME=Dark DEFAULTLANG=pt-BR COMPANYNAME="Contoso Brasil"').ExitCode
 ```
+
+O código `0` é sucesso. O `3010` também, e diz que falta reiniciar o Windows. O instalador nunca o reinicia sozinho.
+
+A instalação fecha o Atlas e o abre de novo. Outro programa que esteja lendo um arquivo do Atlas nessa hora, como um script ou um inventário, continua aberto. O Windows só fecha programas que sabem voltar sozinhos, e os abre de novo.
+
+Se esse programa não soltar o arquivo, o código é `3010`: a versão nova está instalada, e a anterior continua em uso até alguém **reiniciar** o Windows. Desligar e ligar pode não bastar. O Atlas avisa na página **Atualizações**, e não é preciso instalar de novo. Quando o Atlas se atualiza sozinho, ele espera até dez minutos pelo outro programa antes de começar.
+
+**Ao sair da 1.x é diferente**, porque a versão antiga não abre mais depois da troca: a instalação silenciosa fecha quem estiver lendo. O Windows só permite fechar programas da mesma sessão. Se quem instala é o Intune ou a tarefa do Atlas, que trabalham como sistema, um programa aberto pela pessoa fica. Se ele não soltar o arquivo, o código é `3010`, e o Atlas só abre depois de reiniciar o Windows.
 
 ### Opções do instalador
 
@@ -71,7 +79,6 @@ São **valores iniciais** para quem usa o Atlas pela primeira vez no computador;
 | `REPLACEPRINTSCREEN` | `1` | Capturar com `Print Screen` |
 | `FORCEPRINTSCREEN` | `0` | `Print Screen` sempre captura |
 | `INTERCEPTWINSHIFTS` | `0` | Capturar também com `Win+Shift+S` |
-| `LOCKHOTKEYS` | `0` | Impedir a troca de atalhos |
 | `CAPTUREMODE` | `Region` | `Region`, `Window`, `Monitor`, `FullScreen`, `Freeform`, `Circular` |
 | `WORKFLOW` | `Annotate` | `Annotate`, `QuickCopy`, `QuickSaveAndCopy`, `OpenStudio` |
 | `DELAYSECONDS` | `0` | `0` a `30` |
@@ -96,10 +103,12 @@ São **valores iniciais** para quem usa o Atlas pela primeira vez no computador;
 
 Sem indicação, `1` liga e `0` desliga. O instalador **lembra as opções**: uma atualização mantém o que foi escolhido antes, e só muda o que estiver na linha de comando.
 
+`DISABLESAVETODISK` e `DISABLEQR` são a exceção: valem para todos no computador, e ninguém as muda no programa. `LOCKHOTKEYS`, da 1.x, ainda é aceita, mas não trava nada: para isso, use a política **Travar todos os atalhos**.
+
 ### Desinstalar
 
 ```powershell
-msiexec /x Atlas-ScreenShot-2.0.1-x64.msi /qn /norestart
+msiexec /x Atlas-ScreenShot-2.0.2-x64.msi /qn /norestart
 ```
 
 ## Sem administrador
