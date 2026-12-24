@@ -53,6 +53,10 @@ Abra **Atualizações**: o motivo aparece ali.
 3. Apague `settings.json` e troque o nome de `settings.unreadable.json` para `settings.json`.
 4. Abra o Atlas. Se as opções continuarem no padrão, a cópia foi feita depois que a versão antiga as apagou.
 
+### A janela diz que minhas preferências ainda não puderam ser lidas
+
+O arquivo existe, mas outro programa está com ele, como uma cópia de segurança, ou ele fica em uma rede que ainda não respondeu. O Atlas tenta de novo sozinho e nada se perde: o que você mudar nesse tempo é mantido. Se o aviso não sair, veja se a pasta `%APPDATA%\AtlasScreenShot` abre no Explorador de Arquivos.
+
 ### A janela aparece em branco, piscando ou com cores estranhas
 
 Pode ser o driver de vídeo. Para usar o desenho por software, execute isto, saia do Atlas e abra-o de novo:
@@ -86,6 +90,10 @@ Em **Organização**, clique em **Copiar relatório** e cole o resultado em um [
 Falhas de segurança não devem ser relatadas em público: siga a [política de segurança](https://github.com/sesantanajr/Atlas-ScreenShot/blob/main/SECURITY.md).
 
 ## Perguntas frequentes
+
+### Como mudo o idioma?
+
+Clique no nome do idioma, no canto de baixo da janela do Atlas, à esquerda. Ele muda na hora. Se houver um cadeado, a sua empresa escolheu o idioma.
 
 ### O Atlas envia minhas capturas para algum lugar?
 

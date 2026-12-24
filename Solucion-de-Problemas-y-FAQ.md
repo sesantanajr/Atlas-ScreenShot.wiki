@@ -53,6 +53,10 @@ Es un defecto de la versión 1. Hasta la 1.2.6, ocurría cada vez que se abría 
 3. Borra `settings.json` y cambia el nombre de `settings.unreadable.json` a `settings.json`.
 4. Abre Atlas. Si las opciones siguen en los valores predeterminados, la copia se hizo después de que la versión antigua las borrara.
 
+### La ventana dice que mis preferencias aún no se han podido leer
+
+El archivo existe, pero lo tiene otro programa, como una copia de seguridad, o está en una red que aún no ha respondido. Atlas lo intenta de nuevo solo y no se pierde nada: lo que cambies mientras tanto se conserva. Si el aviso no desaparece, comprueba si la carpeta `%APPDATA%\AtlasScreenShot` se abre en el Explorador de archivos.
+
 ### La ventana aparece en blanco, parpadea o tiene colores extraños
 
 Puede ser el controlador de vídeo. Para dibujar por software, ejecuta esto, sal de Atlas y ábrelo de nuevo:
@@ -86,6 +90,10 @@ En **Organización**, haz clic en **Copiar informe** y pega el resultado en un [
 Los fallos de seguridad no deben comunicarse en público: sigue la [política de seguridad](https://github.com/sesantanajr/Atlas-ScreenShot/blob/main/SECURITY.md).
 
 ## Preguntas frecuentes
+
+### ¿Cómo cambio el idioma?
+
+Haz clic en el nombre del idioma, en la esquina inferior izquierda de la ventana de Atlas. Cambia al instante. Si hay un candado, tu empresa eligió el idioma.
 
 ### ¿Atlas envía mis capturas a algún sitio?
 

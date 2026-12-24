@@ -13,7 +13,7 @@ Atlas updates itself, with no windows and no questions. There is nothing for you
 1. Once a day, Atlas asks GitHub whether there is a new version. Nothing about you is sent.
 2. If there is one, it waits until no capture, editor or pinned picture is open.
 3. The package comes over HTTPS and is checked. If it is not identical to the published one, it is thrown away.
-4. Atlas closes, is updated and comes back to the tray in a moment. Recent captures are kept.
+4. Atlas closes, is updated and comes back to the tray in a few seconds. Recent captures are kept.
 
 If the installation fails, the previous version keeps working, and the **Updates** page explains why.
 
@@ -50,7 +50,7 @@ The old version finds and installs the new one. Preferences, shortcuts and polic
 In an administrator terminal, or as the system:
 
 ```powershell
-msiexec /i Atlas-ScreenShot-2.0.0-x64.msi /qn /norestart
+msiexec /i Atlas-ScreenShot-2.0.1-x64.msi /qn /norestart
 ```
 
 Atlas opens in the tray, for whoever is signed in, as soon as the installation ends. Code `0` is success. If something fails, run it again with `/l*v install.log` to get a log.
@@ -58,12 +58,12 @@ Atlas opens in the tray, for whoever is signed in, as soon as the installation e
 To leave it configured, add options:
 
 ```powershell
-msiexec /i Atlas-ScreenShot-2.0.0-x64.msi /qn /norestart THEME=Dark DEFAULTLANG=en-US COMPANYNAME="Contoso"
+msiexec /i Atlas-ScreenShot-2.0.1-x64.msi /qn /norestart THEME=Dark DEFAULTLANG=en-US COMPANYNAME="Contoso"
 ```
 
 ### Installer options
 
-They are **starting values** for whoever uses Atlas for the first time on the computer; each person can change them later. To enforce a value, use [policies](Enterprise-Intune-and-ADMX-Policies).
+They are **starting values** for whoever uses Atlas for the first time on the computer; each person can change them later. The language that somebody chooses in the pages of the setup is also applied to them. To enforce a value, use [policies](Enterprise-Intune-and-ADMX-Policies).
 
 | Option | Default | Values |
 | --- | --- | --- |
@@ -99,7 +99,7 @@ Where nothing else is said, `1` turns it on and `0` turns it off. The installer 
 ### Uninstall
 
 ```powershell
-msiexec /x Atlas-ScreenShot-2.0.0-x64.msi /qn /norestart
+msiexec /x Atlas-ScreenShot-2.0.1-x64.msi /qn /norestart
 ```
 
 ## Without an administrator
@@ -123,6 +123,8 @@ The portable copy can also be installed from the command line, only for the pers
 | `--update` | Looks for a new version and installs it. With `--silent`, without windows |
 | `--status` | Shows a diagnosis in JSON |
 | `--quit` | Closes Atlas |
+| `--language es-ES` | Changes the language of Atlas for whoever runs it: `en-US`, `pt-BR`, `es-ES` or `Auto` |
+| `--start-with-windows on` | Turns the start with Windows `on` or `off` for whoever runs it |
 | `--version` | Shows the version |
 | `--help` | Shows this list |
 
